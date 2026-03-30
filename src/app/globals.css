@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nb-coral: #f56c57;
+  --nb-cream: #f7f2e8;
+  --nb-purple: #6c63c9;
+  --nb-ink: #111111;
+  --nb-grey: #d9d9d9;
+  --nb-purple-light: #ede9fa;
+
+  --nb-border-width: 3px;
+  --nb-card-radius: 20px;
+  --nb-button-radius: 16px;
+  --nb-shadow: 3px 3px 0 var(--nb-ink);
+  --nb-shadow-sm: 2px 2px 0 var(--nb-ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-mulish);
+  --font-display: var(--font-lobster);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-coral: var(--nb-coral);
+  --color-cream: var(--nb-cream);
+  --color-purple: var(--nb-purple);
+  --color-ink: var(--nb-ink);
+  --color-grey: var(--nb-grey);
+  --color-purple-light: var(--nb-purple-light);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--nb-coral);
+  color: var(--nb-ink);
+  font-family: var(--font-mulish), sans-serif;
+}
+
+/* ── Neobrutalist card ─────────────────────────────────────────────── */
+
+.nb-card {
+  background: var(--nb-cream);
+  border: var(--nb-border-width) solid var(--nb-ink);
+  border-radius: var(--nb-card-radius);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-card-purple {
+  background: var(--nb-purple-light);
+  border: var(--nb-border-width) solid var(--nb-ink);
+  border-radius: var(--nb-card-radius);
+  box-shadow: var(--nb-shadow);
+}
+
+/* ── Neobrutalist button ───────────────────────────────────────────── */
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  border: var(--nb-border-width) solid var(--nb-ink);
+  border-radius: var(--nb-button-radius);
+  box-shadow: var(--nb-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  color: var(--nb-ink);
+}
+
+.nb-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--nb-ink);
+}
+
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--nb-ink);
+}
+
+.nb-btn-primary {
+  background: var(--nb-purple);
+  color: var(--nb-cream);
+}
+
+.nb-btn-secondary {
+  background: var(--nb-cream);
+}
+
+/* ── Tilt backdrop ─────────────────────────────────────────────────── */
+
+.nb-tilt {
+  position: relative;
+}
+
+.nb-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nb-purple);
+  border-radius: var(--nb-card-radius);
+  transform: rotate(-2deg);
+  z-index: -1;
+}
+
+/* ── Section header (Lobster) ──────────────────────────────────────── */
+
+.nb-heading {
+  font-family: var(--font-lobster), "Lobster", cursive !important;
+  font-weight: 400;
 }
